@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://chw2vylxtva4g" path="res://graphics/tilesets/trees.png" id="1_3ix2f"]
 [ext_resource type="Script" uid="uid://c2shi7kj3gxgg" path="res://scenes/levels/tree.gd" id="1_70k06"]
+[ext_resource type="Texture2D" uid="uid://dahacffulirf2" path="res://graphics/plants/stump.png" id="2_5g1t1"]
 [ext_resource type="Shader" uid="uid://c4848vb5em0gv" path="res://shaders/flash.gdshader" id="2_76v32"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_70k06"]
@@ -15,6 +16,11 @@ size = Vector2(10, 20)
 [node name="Tree" type="StaticBody2D" unique_id=181567348 groups=["Trees"]]
 script = ExtResource("1_70k06")
 
+[node name="Stump" type="Sprite2D" parent="." unique_id=451529299]
+visible = false
+position = Vector2(0, 10.5)
+texture = ExtResource("2_5g1t1")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1199265887]
 material = SubResource("ShaderMaterial_70k06")
 texture = ExtResource("1_3ix2f")
@@ -23,3 +29,19 @@ hframes = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994715162]
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_70k06")
+
+[node name="ApplePositions" type="Node2D" parent="." unique_id=1311454943]
+
+[node name="Marker2D" type="Marker2D" parent="ApplePositions" unique_id=856817608]
+position = Vector2(7, -4)
+
+[node name="Marker2D2" type="Marker2D" parent="ApplePositions" unique_id=1458180270]
+position = Vector2(0, -9)
+
+[node name="Marker2D3" type="Marker2D" parent="ApplePositions" unique_id=1088560753]
+position = Vector2(-7, 0)
+
+[node name="Marker2D4" type="Marker2D" parent="ApplePositions" unique_id=369695945]
+position = Vector2(4, 4)
+
+[node name="Apples" type="Node2D" parent="." unique_id=126935533]

@@ -20,6 +20,9 @@ func day_restart():
 func reset_level():
 	$DayTimer.start()
 	$Music.play()
+	
+	for tree in get_tree().get_nodes_in_group('Trees'):
+		tree.reset()
 
 
 func _on_player_tool_interact(tool: int, pos: Vector2) -> void:
@@ -27,3 +30,5 @@ func _on_player_tool_interact(tool: int, pos: Vector2) -> void:
 		for tree in get_tree().get_nodes_in_group('Trees'):
 			if tree.position.distance_to(pos) < 16:
 				tree.flash()
+				tree.get_apple()
+				tree.health -= 1
