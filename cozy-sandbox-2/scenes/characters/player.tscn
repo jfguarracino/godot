@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://b7jby13r7m7wu" path="res://audio/fish.wav" id="6_kqtwu"]
 [ext_resource type="AudioStream" uid="uid://dtsnwvwr5w013" path="res://audio/axe.wav" id="7_6eyoc"]
 [ext_resource type="AudioStream" uid="uid://dff6xghytlqqh" path="res://audio/step.mp3" id="8_eojnx"]
+[ext_resource type="PackedScene" uid="uid://dpicykb7m14nt" path="res://scenes/ui/fish_game.tscn" id="9_qgnko"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yewv4"]
 radius = 5.0
@@ -701,6 +702,64 @@ _data = {
 &"water_up": SubResource("Animation_eir2k")
 }
 
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_eojnx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pue7u"]
+animation = &"fish_left_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7k8pb"]
+animation = &"fish_right_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5njio"]
+animation = &"fish_down_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aphfe"]
+animation = &"fish_up_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dvq58"]
+animation = &"fish_right_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qgqs5"]
+animation = &"fish_right_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e1rhj"]
+animation = &"fish_left_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qdswu"]
+animation = &"fish_left_idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_itbg4"]
+animation = &"fish_down_idle"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ojpyd"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_pue7u")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_0/name = &"fish_left_idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_7k8pb")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_1/name = &"fish_right_idle"
+blend_point_2/node = SubResource("AnimationNodeAnimation_5njio")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_2/name = &"fish_down_idle"
+blend_point_3/node = SubResource("AnimationNodeAnimation_aphfe")
+blend_point_3/pos = Vector2(0, -1)
+blend_point_3/name = &"fish_up_idle"
+blend_point_4/node = SubResource("AnimationNodeAnimation_dvq58")
+blend_point_4/pos = Vector2(1, 1)
+blend_point_4/name = &"fish_right_idle 2"
+blend_point_5/node = SubResource("AnimationNodeAnimation_qgqs5")
+blend_point_5/pos = Vector2(1, -1)
+blend_point_5/name = &"fish_right_idle 3"
+blend_point_6/node = SubResource("AnimationNodeAnimation_e1rhj")
+blend_point_6/pos = Vector2(-1, 1)
+blend_point_6/name = &"fish_left_idle 2"
+blend_point_7/node = SubResource("AnimationNodeAnimation_qdswu")
+blend_point_7/pos = Vector2(-1, -1)
+blend_point_7/name = &"fish_left_idle 3"
+blend_point_8/node = SubResource("AnimationNodeAnimation_itbg4")
+blend_point_8/pos = Vector2(0, 0)
+blend_point_8/name = &"fish_down_idle 2"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7vyk4"]
 animation = &"idle_right"
 
@@ -1172,16 +1231,21 @@ transitions = ["Start", "hoe", SubResource("AnimationNodeStateMachineTransition_
 graph_offset = Vector2(-51, -330)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6eyoc"]
-nodes/output/position = Vector2(952, 72)
+graph_offset = Vector2(384.43448, 0)
+nodes/output/position = Vector2(1580, 80)
 nodes/ToolStateMachine/node = SubResource("AnimationNodeStateMachine_vwwfy")
 nodes/ToolStateMachine/position = Vector2(432, 256)
 nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_jk2m4")
 nodes/MoveStateMachine/position = Vector2(432, 64)
 nodes/OneShot/node = SubResource("AnimationNodeOneShot_yewv4")
 nodes/OneShot/position = Vector2(744, 64)
-node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"MoveStateMachine", &"OneShot", 1, &"ToolStateMachine"]
+nodes/FishBlend/node = SubResource("AnimationNodeBlend2_eojnx")
+nodes/FishBlend/position = Vector2(1320, 60)
+nodes/FishingBlendSpace/node = SubResource("AnimationNodeBlendSpace2D_ojpyd")
+nodes/FishingBlendSpace/position = Vector2(980, 320)
+node_connections = [&"output", 0, &"FishBlend", &"OneShot", 0, &"MoveStateMachine", &"OneShot", 1, &"ToolStateMachine", &"FishBlend", 0, &"OneShot", &"FishBlend", 1, &"FishingBlendSpace"]
 
-[node name="Player" type="CharacterBody2D" unique_id=2052083574]
+[node name="Player" type="CharacterBody2D" unique_id=2052083574 groups=["Player"]]
 collision_layer = 2
 collision_mask = 13
 script = ExtResource("1_yewv4")
@@ -1210,6 +1274,8 @@ parameters/MoveStateMachine/move/blend_position = Vector2(0, 0)
 parameters/OneShot/active = false
 parameters/OneShot/internal_active = false
 parameters/OneShot/request = 0
+parameters/FishBlend/blend_amount = 0.0
+parameters/FishingBlendSpace/blend_position = Vector2(0, 0)
 
 [node name="PlayerUI" parent="." unique_id=1663632499 instance=ExtResource("3_76oj4")]
 position = Vector2(0, -20)
@@ -1238,6 +1304,31 @@ stream = ExtResource("8_eojnx")
 [node name="WalkTimer" type="Timer" parent="Timers" unique_id=553675770]
 wait_time = 0.5
 
+[node name="StunTimer" type="Timer" parent="Timers" unique_id=1973859643]
+one_shot = true
+
+[node name="FishDelayTimer" type="Timer" parent="Timers" unique_id=1810853639]
+one_shot = true
+
+[node name="FishGameContainer" type="Control" parent="." unique_id=581626886]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FishGame" parent="FishGameContainer" unique_id=772426922 instance=ExtResource("9_qgnko")]
+layout_mode = 1
+
 [connection signal="tool_interact" from="." to="." method="_on_tool_interact"]
 [connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="timeout" from="Timers/WalkTimer" to="." method="_on_walk_timer_timeout"]
+[connection signal="timeout" from="Timers/StunTimer" to="." method="_on_stun_timer_timeout"]
