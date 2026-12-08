@@ -18,6 +18,7 @@ var last_direction : Vector2
 @export var tool_offset : int = 20
 var can_move := true
 var current_tool: Global.Tools = Global.Tools.HOE
+var current_seed: Global.Seeds = Global.Seeds.CORN
 var fishing : bool = false
 
 # signals
@@ -50,7 +51,8 @@ func get_input():
 		can_move = false
 		
 		if current_tool == Global.Tools.HOE or current_tool == Global.Tools.WATER:
-			tool_interact.emit(current_tool, position)
+			await $AnimationTree.animation_finished
+			tool_interact.emit(current_tool, position + last_direction * tool_offset)
 			
 		elif current_tool == Global.Tools.FISH:
 			fishing = true
