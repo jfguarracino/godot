@@ -23,6 +23,7 @@ var fishing : bool = false
 
 # signals
 signal tool_interact(tool : Global.Tools, pos : Vector2)
+signal seed_interact(seed : Global.Seeds, pos : Vector2)
 
 func _physics_process(_delta: float) -> void:
 	if can_move:
@@ -65,7 +66,17 @@ func get_input():
 		var toggle_dir = int(Input.get_axis("tool_backward", "tool_forward"))
 		current_tool = posmod(current_tool + toggle_dir, Global.Tools.size()) as Global.Tools
 		$PlayerUI.reveal(current_tool)
-
+		
+	if Input.is_action_just_pressed('seed_toggle'):
+		current_seed = posmod(current_seed + 1, Global.Seeds.size()) as Global.Seeds
+		$PlayerzUI.show_seed(current_seed)
+		
+	if Input.is_action_just_pressed("plant"):
+		can_move = false
+		direction = Vector2.ZERO
+		seed_interact.emit(current_seed, position + last_direction * tool_offset)
+		await get_tree().create_timer(0.5).timeout
+		can_move = true
 
 func get_fishing_input():
 	direction = Input.get_vector('left', 'right', 'up', 'down')
