@@ -3,6 +3,8 @@ extends CharacterBody2D
 # animation 
 @onready var move_state_machine: AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/MoveStateMachine/playback")
 @onready var tool_state_machine: AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/ToolStateMachine/playback")
+@onready var resource_ui : Control = get_tree().get_first_node_in_group('ResourceUI')
+
 const state_names = {
 	Global.Tools.HOE: 'hoe',
 	Global.Tools.AXE: 'axe',
@@ -20,6 +22,14 @@ var can_move := true
 var current_tool: Global.Tools = Global.Tools.HOE
 var current_seed: Global.Seeds = Global.Seeds.CORN
 var fishing := false
+var resources = {
+	Global.Resources.APPLE : 0,
+	Global.Resources.WOOD : 0,
+	Global.Resources.FISH : 0,
+	Global.Resources.CORN : 0,
+	Global.Resources.TOMATO : 0,
+	Global.Resources.PUMPKIN : 0
+}
 
 
 # signals 
@@ -130,3 +140,8 @@ func stop_fishing():
 	can_move = true
 	$AnimationTree.set("parameters/FishBlend/blend_amount", 0)
 	$FishGameContainer/FishGame.hide()
+
+
+func  get_resource(resource : Global.Resources, amount : int = 1):
+	resources[resource] += amount
+	resource_ui.update_resources()

@@ -4,13 +4,19 @@ const apple_texture = preload("res://graphics/plants/apple.png")
 var health := 3:
 	set(value):
 		health = value
-		if health <= 0:
+		if health <= 0 and alive:
 			$Sprite2D.hide()
 			$Stump.show()
 			var shape = RectangleShape2D.new()
 			shape.size = Vector2(12,6)
 			$CollisionShape2D.shape = shape
 			$CollisionShape2D.position.y = 8
+			player.get_resource(Global.Resources.WOOD, randi_range(2, 4))
+			alive = false
+			
+var alive : bool = true
+
+@onready var player = get_tree().get_first_node_in_group('Player')
 
 
 func _ready() -> void:
@@ -37,6 +43,7 @@ func create_apples(num: int):
 func get_apple():
 	if $Apples.get_children():
 		$Apples.get_children().pick_random().queue_free()
+		player.get_resource(Global.Resources.APPLE)
 
 
 func reset():
