@@ -99,3 +99,8 @@ func _on_player_seed_interact(seed_enum: int, pos: Vector2) -> void:
 		$Objects.add_child(plant)
 		plant.position = plant_pos
 		plant.setup(seed_enum, grid_coord)
+
+
+func _on_player_build_mode() -> void:
+	$DayTimer.paused = true
+	$Overlay/BuildOverlay.reveal($Objects/Player.position)

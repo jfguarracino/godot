@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://iqmbowpij0nf"]
+
+[ext_resource type="Script" uid="uid://ds2bj3wjw3hsp" path="res://scenes/ui/build_overlay.gd" id="1_curpj"]
+[ext_resource type="Texture2D" uid="uid://3pkldf7cfcvi" path="res://graphics/ui/objects.png" id="1_xwbd5"]
+
+[node name="BuildOverlay" type="Node2D" unique_id=2052836895]
+script = ExtResource("1_curpj")
+
+[node name="PreviewSprite" type="Sprite2D" parent="." unique_id=1120846922]
+texture = ExtResource("1_xwbd5")
+hframes = 7

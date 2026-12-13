@@ -35,6 +35,7 @@ var resources = {
 # signals 
 signal tool_interact(tool: Global.Tools, pos: Vector2)
 signal seed_interact(seed: Global.Seeds, pos: Vector2)
+signal build_mode
 
 func _physics_process(_delta: float) -> void:
 	if can_move:
@@ -82,6 +83,12 @@ func get_input():
 		seed_interact.emit(current_seed, position + last_direction * tool_offset)
 		await get_tree().create_timer(0.5).timeout
 		can_move = true
+	if Input.is_action_just_pressed("build"):
+		can_move = false
+		build_mode.emit()
+		direction = Vector2.ZERO
+		move_state_machine.travel('idle')
+		$AnimationTree.set("parameters/MoveStateMachine/idle/blend_position", Vector2.DOWN)
 
 func get_fishing_input():
 	direction = Input.get_vector("left", "right", "up", "down")
