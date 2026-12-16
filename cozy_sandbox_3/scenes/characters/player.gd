@@ -30,7 +30,7 @@ var resources = {
 	Global.Resources.TOMATO : 0,
 	Global.Resources.PUMPKIN : 0
 }
-
+var building : bool = false
 
 # signals 
 signal tool_interact(tool: Global.Tools, pos: Vector2)
@@ -85,6 +85,7 @@ func get_input():
 		can_move = true
 	if Input.is_action_just_pressed("build"):
 		can_move = false
+		building = true
 		build_mode.emit()
 		direction = Vector2.ZERO
 		move_state_machine.travel('idle')

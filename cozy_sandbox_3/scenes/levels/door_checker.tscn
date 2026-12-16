@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://5ivogr6q8iib"]
+
+[ext_resource type="Script" uid="uid://du1w6wj6q3n8y" path="res://scenes/levels/door_checker.gd" id="1_vlav1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uujeg"]
+size = Vector2(16, 32)
+
+[node name="DoorChecker" type="Area2D" unique_id=1913838931 groups=["Door Checker"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_vlav1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=320655993]
+shape = SubResource("RectangleShape2D_uujeg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

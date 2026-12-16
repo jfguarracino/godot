@@ -7,5 +7,6 @@
 script = ExtResource("1_curpj")
 
 [node name="PreviewSprite" type="Sprite2D" parent="." unique_id=1120846922]
+position = Vector2(8, 8)
 texture = ExtResource("1_xwbd5")
 hframes = 7

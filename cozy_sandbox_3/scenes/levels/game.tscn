@@ -1067,6 +1067,7 @@ texture = ExtResource("10_886ur")
 1:2/0/terrains_peering_bit/top_left_corner = 0
 1:2/0/terrains_peering_bit/top_side = 0
 1:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0/custom_data_1 = true
 2:2/0 = 0
 2:2/0/terrain_set = 0
 2:2/0/terrain = 0
@@ -1220,6 +1221,7 @@ texture = ExtResource("10_886ur")
 0:4/0 = 0
 0:4/0/terrain_set = 0
 0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -8, 8, -8, 8, 8)
+0:4/0/custom_data_0 = true
 4:4/0 = 0
 4:4/0/terrain_set = 0
 4:4/0/terrain = 0
@@ -1287,6 +1289,10 @@ physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Walls"
 terrain_set_0/terrain_0/color = Color(0.5019608, 0.34509805, 0.9098039, 1)
+custom_data_layer_0/name = "Door"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = "can_door"
+custom_data_layer_1/type = 1
 sources/0 = SubResource("TileSetAtlasSource_15o36")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cx7qy"]
@@ -1343,6 +1349,8 @@ process_material = SubResource("ParticleProcessMaterial_fojqs")
 
 [node name="HouseFloorLayer" type="TileMapLayer" parent="Layers" unique_id=2007372286]
 tile_set = SubResource("TileSet_uujeg")
+
+[node name="CarpetLayer" type="Node2D" parent="Layers" unique_id=733750433]
 
 [node name="Objects" type="Node2D" parent="." unique_id=2037868183]
 y_sort_enabled = true
@@ -1792,6 +1800,7 @@ anchors_preset = 15
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1739057066]
 stream = ExtResource("9_cx7qy")
+volume_db = -20.0
 autoplay = true
 
 [node name="BlobSpawnPositions" type="Node2D" parent="." unique_id=1121070280]
@@ -1830,6 +1839,7 @@ position = Vector2(489, -103)
 
 [node name="BlobSpawnTimer" type="Timer" parent="Timer" unique_id=1186695887]
 wait_time = 20.0
+autostart = true
 
 [node name="Overlay" type="Node2D" parent="." unique_id=685534955]
 
@@ -1851,3 +1861,5 @@ volume_db = -20.0
 [connection signal="seed_interact" from="Objects/Player" to="." method="_on_player_seed_interact"]
 [connection signal="tool_interact" from="Objects/Player" to="." method="_on_player_tool_interact"]
 [connection signal="timeout" from="Timer/BlobSpawnTimer" to="." method="_on_blob_spawn_timer_timeout"]
+[connection signal="build" from="Overlay/BuildOverlay" to="." method="_on_build_overlay_build"]
+[connection signal="delete" from="Overlay/BuildOverlay" to="." method="_on_build_overlay_delete"]
