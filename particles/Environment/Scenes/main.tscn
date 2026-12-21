@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dgp1j5nvuiw1o" path="res://Environment/Textures/Tree/normal.tga" id="6_5vw27"]
 [ext_resource type="Texture2D" uid="uid://ba0ukac2uhl1l" path="res://Particle Textures/spark_06.png" id="8_byg66"]
 [ext_resource type="Texture2D" uid="uid://bsvfi2q1gut71" path="res://Particle Textures/flame_04.png" id="9_w5l4d"]
+[ext_resource type="Texture2D" uid="uid://hn275m12jnn" path="res://Particle Textures/smoke_04.png" id="10_mxg0v"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5vw27"]
 panorama = ExtResource("2_272bh")
@@ -80,25 +81,27 @@ collision_bounce = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxg0v"]
 transparency = 1
+vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("9_w5l4d")
 
 [sub_resource type="Curve" id="Curve_wwk4n"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5472973, 0.516854), 0.0, 0.0, 0, 0, Vector2(0.9932432, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9932432, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_uq06l"]
 curve = SubResource("Curve_wwk4n")
 
 [sub_resource type="Gradient" id="Gradient_w5l4d"]
-offsets = PackedFloat32Array(0, 0.5, 1)
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0, 0.077192985, 0.5719298)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_ekrek"]
 gradient = SubResource("Gradient_w5l4d")
 
 [sub_resource type="Curve" id="Curve_mxg0v"]
-_data = [Vector2(0.01351352, 0.7415731), 0.0, 3.0700083, 0, 0, Vector2(0.29054055, 1), 0.0, 0.0, 0, 0, Vector2(0.7297298, 0.764045), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.217229, 0.0, 0, 0]
-point_count = 4
+_data = [Vector2(0.01351352, 0.7415731), 0.0, 3.0700083, 0, 0, Vector2(0.29054055, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.217229, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_ekrek"]
 curve = SubResource("Curve_mxg0v")
@@ -112,11 +115,44 @@ linear_accel_max = 4.9999976
 scale_min = 0.7
 scale_max = 1.4
 scale_curve = SubResource("CurveTexture_ekrek")
-color = Color(3.2944162, 3.2944162, 3.2944162, 1)
 color_ramp = SubResource("GradientTexture1D_ekrek")
 alpha_curve = SubResource("CurveTexture_uq06l")
 
 [sub_resource type="QuadMesh" id="QuadMesh_byg66"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bd7ms"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("10_mxg0v")
+
+[sub_resource type="Curve" id="Curve_ekrek"]
+_data = [Vector2(0.0032154322, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.059077, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mxg0v"]
+curve = SubResource("Curve_ekrek")
+
+[sub_resource type="Curve" id="Curve_uq06l"]
+_data = [Vector2(0.0096462965, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8yxdw"]
+curve = SubResource("Curve_uq06l")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6t7i6"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 1, 0)
+scale_min = 2.0
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_8yxdw")
+color = Color(0.37254903, 0.37254903, 0.37254903, 1)
+alpha_curve = SubResource("CurveTexture_mxg0v")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ro0mq"]
 
 [node name="Main" type="Node3D" unique_id=604251291]
 
@@ -375,6 +411,15 @@ transform_align = 1
 transform_align_channel_filter = 3
 process_material = SubResource("ParticleProcessMaterial_w5l4d")
 draw_pass_1 = SubResource("QuadMesh_byg66")
+
+[node name="Smoke" type="GPUParticles3D" parent="Fire" unique_id=1362229280]
+material_override = SubResource("StandardMaterial3D_bd7ms")
+amount = 30
+lifetime = 3.0
+transform_align = 1
+transform_align_channel_filter = 3
+process_material = SubResource("ParticleProcessMaterial_6t7i6")
+draw_pass_1 = SubResource("QuadMesh_ro0mq")
 
 [editable path="Environment/Pedestals/Pedestal"]
 [editable path="Environment/Pedestals/Pedestal2"]
