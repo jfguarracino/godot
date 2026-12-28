@@ -1,18 +1,71 @@
-[gd_scene load_steps=3 format=3 uid="uid://drobhnhauqtpi"]
+[gd_scene format=3 uid="uid://drobhnhauqtpi"]
 
 [ext_resource type="Script" uid="uid://c6oay4hidup23" path="res://Player Controller/PlayerController.gd" id="1_krxqb"]
+[ext_resource type="Texture2D" uid="uid://c0cynu14eustm" path="res://Particle Textures/dirt_02.png" id="2_uw63c"]
+[ext_resource type="Script" uid="uid://glueuj3qqgj1" path="res://walk_particle.gd" id="3_0eju6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lt5te"]
 radius = 0.3
 height = 1.8
 
-[node name="Player" type="CharacterBody3D" groups=["Player"]]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sydjo"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5766618, 0.5558209, 0.45604193, 1)
+albedo_texture = ExtResource("2_uw63c")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_yn5sn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wwk4n"]
+curve = SubResource("Curve_yn5sn")
+
+[sub_resource type="Curve" id="Curve_wbj0i"]
+_data = [Vector2(0.0096462965, 0.25210083), 0.0, 2.352101, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6pmgj"]
+curve = SubResource("Curve_wbj0i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ererc"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 5.0
+angular_velocity_min = -200.00002
+angular_velocity_max = 199.99998
+gravity = Vector3(0, -15, 0)
+damping_min = 5.0
+damping_max = 15.000001
+scale_min = 0.5
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_6pmgj")
+alpha_curve = SubResource("CurveTexture_wwk4n")
+
+[sub_resource type="QuadMesh" id="QuadMesh_iq2nx"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1186074085 groups=["Player"]]
 script = ExtResource("1_krxqb")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587798272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_lt5te")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=484579173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 current = true
+
+[node name="Walk" type="GPUParticles3D" parent="." unique_id=887717670]
+material_override = SubResource("StandardMaterial3D_sydjo")
+amount = 24
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_ererc")
+draw_pass_1 = SubResource("QuadMesh_iq2nx")
+script = ExtResource("3_0eju6")
