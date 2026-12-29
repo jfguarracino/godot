@@ -1,0 +1,10 @@
+# Third Party Asset Licenses
+
+Some of the assets provided in this course are subject to third-party licenses:
+
+===================================
+
+3D Models
+Created by Kay Lousberg (KayKit)
+Source: https://kaylousberg.itch.io/city-builder-bits
+License Info: Creative Commons CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
